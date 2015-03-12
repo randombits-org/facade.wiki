@@ -1,5 +1,3 @@
-#summary Introduction to the library
-
 # Introduction
 
 The 'Facade' API provides a way to let classes which are in separate `ClassLoader` instances access each other through Proxies and shared interfaces.
@@ -10,7 +8,7 @@ In a simple Java application, all classes are loaded with a single `ClassLoader`
 
 However, in more complex applications, you may have scenarios where there are more than one `ClassLoader`, and although you can access object instances between classes, you get `ClassCastExceptions` when you try to assign them into each other.
 
-Places where this happens are things like dynamicaly-loaded plugins, web servers or other places where multiple applications are being loaded.
+Places where this happens are things like dynamically-loaded plugins, web servers or other places where multiple applications are being loaded.
 
 Typically, such scenarios look something like this:
 
@@ -26,7 +24,7 @@ Even though both A and B have an interface called `CommonInterface`, the instanc
 
 The simplest solution is to simply use classes or interfaces from the Root loader. That way, everyone can work with each other. However, particularly if this is a plugin scenario, sometimes you want to provide new classes that are used in more than one plugin. They provide new functionality that was not included in the base product.
 
-In this case, one way is to use a [dynamic proxy](http://java.sun.com/j2se/1.4.2/docs/api/java/lang/reflect/Proxy.html). This is a service available since Java 1.4, and it allow you to create a new class instance that implements any interface classes you define, whos method calls are then managed by an [InvocationHandler](http://java.sun.com/j2se/1.4.2/docs/api/java/lang/reflect/InvocationHandler.html).
+In this case, one way is to use a [dynamic proxy](http://java.sun.com/j2se/1.4.2/docs/api/java/lang/reflect/Proxy.html). This is a service available since Java 1.4, and it allow you to create a new class instance that implements any interface classes you define, whose method calls are then managed by an [InvocationHandler](http://java.sun.com/j2se/1.4.2/docs/api/java/lang/reflect/InvocationHandler.html).
 
 So, assuming that both sub-loaders have a copy of the same interface class, we can use a Proxy to pass the method calls from the B loader to the A loader (or vice versa) using the Reflection API.
 
